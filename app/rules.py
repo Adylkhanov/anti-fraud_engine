@@ -1,4 +1,4 @@
-from app.storage import count_last_minute
+from app.storage import count_last_minute, count_last_minutes
 
 
 def high_amount_rule(tx):
@@ -14,5 +14,14 @@ def frequency_rule(tx):
 
     if tx_count >= 3:
         return "BLOCK", "high_velocity"
+
+    return None, None
+
+
+def burst_activity_rule(tx):
+    tx_count = count_last_minutes(tx.user_id, tx.timestamp, minutes=10)
+
+    if tx_count >= 15:
+        return "REVIEW", "burst_activity"
 
     return None, None
